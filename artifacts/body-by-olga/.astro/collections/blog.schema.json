@@ -31,8 +31,14 @@
           "enum": [
             "Workouts",
             "Nutrition",
-            "Mindset"
+            "Mindset",
+            "Family",
+            "Homeschooling"
           ]
+        },
+        "author": {
+          "type": "string",
+          "default": "Olga Noskov"
         },
         "image": {
           "type": "string"

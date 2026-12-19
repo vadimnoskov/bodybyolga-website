@@ -5,7 +5,7 @@ description: The science behind why resistance training becomes non-negotiable
 pubDate: 2026-03-30T20:00:00.000-04:00
 category: Workouts
 image: ""
-draft: false
+draft: true
 ---
 
 If you're a woman over 40, there's one thing that will do more for your body, your energy, and your confidence than anything else: picking up heavy things and putting them back down.

@@ -3,58 +3,36 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import '../../styles/global.css';
+import { JOIN_URL } from '../../site';
 
 export async function getStaticPaths() {
   const today = new Date();
-  const posts = (await getCollection('blog'))
-    .filter(post => !post.data.draft && post.data.pubDate <= today);
-
-  return posts.map(post => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  const posts = (await getCollection('blog')).filter((p) => !p.data.draft && p.data.pubDate <= today);
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
-interface Props {
-  post: CollectionEntry<'blog'>;
-}
-
+interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
 const { Content } = await post.render();
-
-const formatted = post.data.pubDate.toLocaleDateString('en-US', {
-  year: 'numeric', month: 'long', day: 'numeric',
-});
+const date = post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<Base
-  title={`${post.data.title} — Body by Olga`}
-  description={post.data.description}
-  canonical={`/blog/${post.slug}`}
-  ogType="article"
-  ogImage={post.data.image || '/images/hero-image.png'}
->
+<Base title={`${post.data.title} | Noskov Fitness`} description={post.data.description} canonical={`/blog/${post.slug}`} ogType="article" ogImage={post.data.image || undefined}>
   <Nav />
-
-  <div class="post-hero">
-    {post.data.image ? <img src={post.data.image} alt={post.data.title} style="width:100%;height:100%;object-fit:cover" /> : null}
-  </div>
-
-  <article class="post-container">
-    <div class="post-meta r">{post.data.category} · {formatted}</div>
-    <h1 class="post-title r d1">{post.data.title}</h1>
-    <p class="post-byline r d2">By Olga · Body by Olga</p>
-
-    <div class="post-content r d3">
+  <main>
+    <div class="ctn page-hero" style="max-width: 768px">
+      <p class="eyebrow"><a href="/blog" style="text-decoration: none">Blog</a> · {post.data.category}</p>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">By {post.data.author} · {date}</p>
+    </div>
+    <article class="prose">
+      {post.data.image && <img src={post.data.image} alt="" />}
       <Content />
-    </div>
-
-    <div class="post-cta r">
-      <h3>Ready to build strength after 40?</h3>
-      <p>Start your free trial and train with me today.</p>
-      <a href="/#pricing" class="btn">Start Free Trial</a>
-    </div>
-  </article>
-
+      <div class="post-cta">
+        <h3>Train with us</h3>
+        <p style="margin-bottom: 18px">Personalized workouts, your coach and a small group, in the Noskov Fitness app.</p>
+        <a href={JOIN_URL} class="btn btn-orange">Join now</a>
+      </div>
+    </article>
+  </main>
   <Footer />
 </Base>

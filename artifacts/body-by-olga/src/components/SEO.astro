@@ -1,4 +1,5 @@
 ---
+import { SITE_URL, SITE_NAME } from '../site';
 export interface Props {
   title: string;
   description: string;
@@ -6,15 +7,9 @@ export interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
 }
-const {
-  title,
-  description,
-  canonical,
-  ogImage = '/images/hero-image.png',
-  ogType = 'website',
-} = Astro.props;
-const siteUrl = 'https://bodybyolga.app';
-const canonicalURL = canonical ? `${siteUrl}${canonical}` : siteUrl + Astro.url.pathname;
+const { title, description, canonical, ogImage = '/images/olga-hero.jpg', ogType = 'website' } = Astro.props;
+const canonicalURL = SITE_URL + (canonical ?? Astro.url.pathname);
+const image = ogImage.startsWith('http') ? ogImage : SITE_URL + ogImage;
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -22,10 +17,10 @@ const canonicalURL = canonical ? `${siteUrl}${canonical}` : siteUrl + Astro.url.
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={siteUrl + ogImage} />
+<meta property="og:image" content={image} />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:site_name" content="Body by Olga" />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={siteUrl + ogImage} />
+<meta name="twitter:image" content={image} />

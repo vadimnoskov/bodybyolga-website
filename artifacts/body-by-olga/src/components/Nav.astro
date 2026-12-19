@@ -1,21 +1,25 @@
 ---
-export interface Props {
-  activePage?: string;
-}
-const { activePage = '' } = Astro.props;
+import { JOIN_URL } from '../site';
+export interface Props { variant?: 'home' | 'coaching' | 'plain' }
+const { variant = 'plain' } = Astro.props;
+const home = variant === 'home' ? '' : '/';
 ---
-<nav class="nav" id="nav">
-  <div class="ni">
-    <a href="/" class="nl">Body by Olga</a>
-    <div class="nk" id="nk">
-      <a href="/#method">The Method</a>
-      <a href="/#results">Results</a>
-      <a href="/blog" style={activePage === 'blog' ? 'color:var(--text)' : ''}>Blog</a>
-      <a href="/#pricing" class="nc">Start Free Trial</a>
-      <a href="/coaching" class="nq">Coaching</a>
+<nav class="nav">
+  <div class="ctn nav-row">
+    <a href="/" class="logo">Noskov <span>Fitness</span></a>
+    <div class="nav-links">
+      {variant !== 'coaching' && <>
+        <a href={`${home}#how`} class="hide-sm">How it works</a>
+        <a href={`${home}#app`} class="hide-sm">The app</a>
+        <a href={`${home}#olga`} class="hide-sm">Meet Olga</a>
+        <a href={`${home}#faq`} class="hide-sm">FAQ</a>
+        <a href="/coaching" class="hide-sm">Coaching</a>
+        <a href={JOIN_URL} class="btn btn-orange btn-sm">Join the challenge</a>
+      </>}
+      {variant === 'coaching' && <>
+        <a href="/" class="hide-xs">The app</a>
+        <a href="#apply" class="btn btn-teal btn-sm">Talk to Olga</a>
+      </>}
     </div>
-    <button class="nt" id="nt" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
