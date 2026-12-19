@@ -1,0 +1,39 @@
+---
+import Legal from '../components/Legal.astro';
+import { CONTACT_EMAIL } from '../site';
+---
+<Legal title="Terms of use" description="The terms for using the Noskov Fitness app and website, including membership, billing and health." canonical="/terms" updated="December 19, 2026">
+  <p class="legal-note">Draft for review. Not yet checked by a lawyer.</p>
+
+  <p>These terms are between you and Hot Savages LLC, doing business as Noskov Fitness, in Boca Raton, Florida ("we", "us"). By using the Noskov Fitness app or website, you agree to them. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+  <h2>Your health comes first</h2>
+  <p>Exercise carries risk. Check with your doctor before starting, especially if you are pregnant, injured, or have a medical condition. Stop and get help if something hurts or feels wrong. Our workouts, demos and coaching are general fitness guidance, not medical advice, diagnosis or treatment. You train at your own risk, and you are responsible for choosing weights and options that are safe for you.</p>
+
+  <h2>Your account</h2>
+  <p>You must be 18 or older to have an account (younger family members only with a parent). Keep your sign-in details private, and tell us if someone else uses your account.</p>
+
+  <h2>Membership and billing</h2>
+  <ul>
+    <li>Memberships are monthly subscriptions, billed through Stripe to the card you give us.</li>
+    <li>Free periods (such as the January challenge, free until January 31) end on the date shown when you join. After that, your membership renews automatically each month at the price shown when you joined until you cancel.</li>
+    <li>Founding members keep their founding price for as long as their membership stays active. If you cancel and come back later, the price at that time applies.</li>
+    <li>You can cancel anytime in the app. You keep access until the end of the period you've paid for. We don't give refunds for partial months, except where the law requires it.</li>
+    <li>If we change prices for existing members, we'll tell you at least 30 days before it applies.</li>
+  </ul>
+
+  <h2>Pods and messages</h2>
+  <p>Be kind. Don't post anything hateful, harassing, sexual, illegal, or someone else's private information or photos without permission. We may remove posts and suspend accounts that break this. You keep ownership of what you post, and you let us show it to your pod and coaches so the app can work.</p>
+
+  <h2>Our content</h2>
+  <p>The workouts, programs, videos, text and design are ours or licensed to us. You may use them for your own training, not copy, resell or share them outside the app.</p>
+
+  <h2>Changes and availability</h2>
+  <p>We are a small team improving the app all the time. Features may change, and the app may sometimes be unavailable. If we change these terms in a way that matters, we'll tell members before it applies.</p>
+
+  <h2>Limits on our liability</h2>
+  <p>As far as the law allows, we are not liable for indirect or consequential losses, and our total liability for any claim is limited to what you paid us in the 3 months before it.</p>
+
+  <h2>Law</h2>
+  <p>These terms are governed by the laws of the State of Florida, United States.</p>
+</Legal>

@@ -2,119 +2,115 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import '../styles/global.css';
+import { MEDIA_BASE, CONTACT_EMAIL } from '../site';
+
+const stories = [
+  { slug: 'mika', name: 'Mika', head: 'It was life changing for me…', quote: 'These are the people that will be there for you in the tough moments and in the positive moments!' },
+  { slug: 'johanna', name: 'Johanna', head: 'But you don’t realize how it’s all tied together…', quote: 'I didn’t realize I would be helped in so many aspects of my life.' },
+  { slug: 'bonniejean', name: 'Bonniejean', head: 'I knew what to do. I knew how to do it. But…', quote: 'There are no surprises. There are no gimmicks. It’s just smart.' },
+];
 ---
 <Base
-  title="1:1 Coaching — Body by Olga"
-  description="1:1 coaching with Olga — personalized strength training, nutrition strategy, and behavior change support for women 40+ who want deeper accountability."
+  title="1:1 coaching with Olga | Noskov Fitness"
+  description="Personal coaching with Olga Noskov: a strength plan built around your life, food without a diet, habits and regular check-ins. Limited spots, so we talk first."
   canonical="/coaching"
 >
-  <Nav />
-
-  <section class="ch">
-    <div class="ctn">
-      <h1 class="r">For Women Who Want More Hands-On Support</h1>
-      <p class="r d1">Some women do great with the app alone. Some do better with personalized guidance, deeper accountability, and a closer coaching relationship.</p>
-      <p class="note r d2">If you want that level of support, this is the next step.</p>
-      <a href="#" class="btn r d3">Apply for 1:1 Coaching</a>
-    </div>
-  </section>
-
-  <section class="frame sp">
-    <div class="ctn">
-      <div class="frame-in r">
-        <h2>This isn't information you're missing.</h2>
-        <p>Most women who come to coaching already know what they should be doing. They've read the books. They've tried the programs.</p>
-        <p>The problem is never knowledge. It's the patterns underneath — the emotional eating, the all-or-nothing thinking, the shame loops that make consistency feel impossible.</p>
-        <p>Coaching is where we address that directly. Not with motivation speeches. With real tools, honest feedback, and a plan built around your actual life.</p>
-        <p class="em">"The goal is not to get you fired up for a day. It's to help you build repeatable behaviors."</p>
+  <Nav variant="coaching" />
+  <main>
+    <section class="ctn c-hero">
+      <div style="flex: 1 1 460px; min-width: 0">
+        <p class="eyebrow">1:1 coaching with Olga</p>
+        <h1>When you want someone <em>in your corner.</em></h1>
+        <p style="font-size: 19px; max-width: 540px; margin-bottom: 18px" class="muted">The app is enough for most people. Some want more: a plan built around their life, food and habits worked through together, and a coach who checks in and adjusts. That's what Olga has done one on one for the last six years.</p>
+        <p class="muted" style="margin-bottom: 28px">Limited spots, so we talk first.</p>
+        <a href="#apply" class="btn btn-teal">Tell Olga about you</a>
       </div>
-    </div>
-  </section>
-
-  <section class="sp">
-    <div class="ctn">
-      <div class="cw">
-        <h2 class="r">Coaching is for women who want...</h2>
-        <div class="cw-g">
-          <div class="cw-c r">
-            <h4>More personalization</h4>
-            <p>Training and nutrition adjusted to your body, your schedule, your history. Not a template.</p>
-          </div>
-          <div class="cw-c r d1">
-            <h4>More accountability</h4>
-            <p>Regular check-ins with someone who knows your situation and won't let you disappear.</p>
-          </div>
-          <div class="cw-c r d2">
-            <h4>Deeper habit support</h4>
-            <p>Help with emotional eating, stress responses, and the patterns that keep showing up no matter what plan you follow.</p>
-          </div>
-          <div class="cw-c r d3">
-            <h4>A closer coaching relationship</h4>
-            <p>Someone who understands the problem fast, tells the truth without drama, and helps you move forward.</p>
-          </div>
-        </div>
+      <div style="flex: 1 1 340px; min-width: 0; max-width: 420px; margin: 0 auto">
+        <img src="/images/olga-one.jpg" alt="Olga smiling" width="800" height="960" />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="chow sp">
-    <div class="ctn">
-      <h2 class="r">What Coaching Includes</h2>
-      <div class="chow-g">
-        <div class="chow-c r">
-          <div class="num">01</div>
-          <h4>Personalized Strength Plan</h4>
-          <p>Custom programming based on your level, equipment, and goals. Adjusted as you progress.</p>
+    <section class="band">
+      <div class="ctn section">
+        <h2 class="h2" style="margin-bottom: 14px">It's rarely information you're missing.</h2>
+        <p class="lead">Usually it's patterns: all-or-nothing weeks, eating when stressed, the "I blew it" spiral. Coaching works on those with practical tools and honest feedback, not pep talks.</p>
+        <div class="cards4">
+          <div class="card"><h3>A plan built for you</h3><p>Strength training around your body, schedule and equipment, adjusted as you progress.</p></div>
+          <div class="card"><h3>Food without a diet</h3><p>Awareness of hunger and fullness, and meals that fit your family. No calorie counting, no rigid meal plans.</p></div>
+          <div class="card"><h3>Habits and mindset</h3><p>Perfectionism, stress triggers and restarting after a bad week, worked through together.</p></div>
+          <div class="card"><h3>Regular check-ins</h3><p>Olga reviews how it's going, answers your questions and changes the plan with you.</p></div>
         </div>
-        <div class="chow-c r d1">
-          <div class="num">02</div>
-          <h4>Nutrition Strategy</h4>
-          <p>Food awareness work built around your real life — not calorie tracking, not rigid meal plans. Hunger skills, satiety, and better food decisions.</p>
-        </div>
-        <div class="chow-c r d2">
-          <div class="num">03</div>
-          <h4>Mindset & Behavior Coaching</h4>
-          <p>We address perfectionism, emotional eating triggers, self-sabotage, and the "I blew it" cycle. Practical tools, not vague positivity.</p>
-        </div>
-        <div class="chow-c r d3">
-          <div class="num">04</div>
-          <h4>Regular Check-Ins With Olga</h4>
-          <p>Consistent support, honest feedback, and adjustments as your life and body change. You're not doing this alone.</p>
-        </div>
+        <p class="muted" style="margin-top: 28px; font-size: 15px">Coaching includes the Noskov Fitness app.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sp">
-    <div class="ctn">
-      <div class="ct">
-        <h2 class="r">Coaching Results</h2>
-        <div class="ct-g">
-          <div class="ct-c r">
-            <p class="ct-q">"Olga helped me see patterns I couldn't see on my own. The emotional eating triggers were so obvious once she pointed them out."</p>
-            <p class="ct-a">Bonniejean, 54</p>
-            <p class="ct-d">Coaching client</p>
-          </div>
-          <div class="ct-c r d1">
-            <p class="ct-q">"For the first time in 20 years, I have a real relationship with food. Not a diet. A relationship. That shift changed everything."</p>
-            <p class="ct-a">Mika, 47</p>
-            <p class="ct-d">Coaching client</p>
+    <section class="ctn section">
+      <p class="eyebrow">Client stories</p>
+      <h2 class="h2">7,500+ women coached over almost 20 years.</h2>
+      <div class="stories">
+        {stories.map((s) => (
+          <figure class="story">
+            <video controls preload="none" playsinline poster={`${MEDIA_BASE}/testimonials/${s.slug}.jpg`} aria-label={`${s.name} talks about coaching with Olga`}>
+              <source src={`${MEDIA_BASE}/testimonials/${s.slug}.mp4`} type="video/mp4" />
+            </video>
+            <div class="body">
+              <blockquote>“{s.head}”</blockquote>
+              <p>“{s.quote}”</p>
+              <figcaption>{s.name}</figcaption>
+            </div>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section id="apply" class="apply">
+      <div class="ctn section apply-row">
+        <div class="apply-text">
+          <h2>Let's find what works for you.</h2>
+          <p>Tell Olga a little about you. She'll get back to you within two days to set up a short call.</p>
+          <p style="font-size: 16px; color: rgba(255,255,255,0.75)">No pressure. Just a conversation.</p>
+        </div>
+        <div class="form-box">
+          <form id="coaching-form" action="/api/coaching" method="post">
+            <div><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120" /></div>
+            <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+            <div><label for="c-phone">Phone <span>(optional, if you prefer a call or text)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+            <div><label for="c-goal">What would you like help with?</label><textarea id="c-goal" name="message" rows="4" maxlength="4000"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <button type="submit" class="btn btn-orange">Send to Olga</button>
+            <p class="error" id="c-error" role="alert" hidden>Something went wrong. Please try again, or email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+            <p class="small">We only use this to contact you about coaching. <a href="/privacy">Privacy</a></p>
+          </form>
+          <div id="c-thanks" hidden style="text-align: center; padding: 32px 8px">
+            <h3 style="font-family: var(--serif); font-size: 28px; margin-bottom: 10px">Thank you!</h3>
+            <p class="muted" style="font-size: 17px; margin-bottom: 18px">Olga will get back to you within two days.</p>
+            <a href="/" style="font-weight: 700">Meanwhile, see the app</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="cf sp">
-    <div class="ctn">
-      <div class="r">
-        <h2>Let's find a way that<br>actually works for you.</h2>
-        <p>No pressure. Just a conversation.</p>
-        <a href="#" class="btn">Apply for 1:1 Coaching</a>
-      </div>
-    </div>
-  </section>
-
+    </section>
+  </main>
   <Footer />
 </Base>
+
+<script>
+  const form = document.getElementById('coaching-form') as HTMLFormElement | null;
+  const err = document.getElementById('c-error');
+  const thanks = document.getElementById('c-thanks');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    err?.setAttribute('hidden', '');
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.setAttribute('hidden', '');
+      thanks?.removeAttribute('hidden');
+    } catch {
+      err?.removeAttribute('hidden');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

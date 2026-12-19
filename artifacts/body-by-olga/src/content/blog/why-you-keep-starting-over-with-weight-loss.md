@@ -4,7 +4,7 @@ description: "It's not a willpower problem. Here's the real reason the restart c
 pubDate: 2026-03-20
 category: Mindset
 image: ""
-draft: false
+draft: true
 ---
 
 You've started over more times than you can count. A new plan, a new program, a fresh Monday. It works for a few weeks — sometimes longer. Then something happens. Life gets in the way. You slip. And suddenly you're back at square one, wondering what's wrong with you.

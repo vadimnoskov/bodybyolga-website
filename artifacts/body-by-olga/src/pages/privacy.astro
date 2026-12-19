@@ -1,0 +1,49 @@
+---
+import Legal from '../components/Legal.astro';
+import { CONTACT_EMAIL } from '../site';
+---
+<Legal title="Privacy policy" description="What Noskov Fitness collects, why, who we share it with and how to delete it." canonical="/privacy" updated="December 19, 2026">
+  <p class="legal-note">Draft for review. Not yet checked by a lawyer.</p>
+
+  <p>Noskov Fitness is run by Hot Savages LLC, doing business as Noskov Fitness, in Boca Raton, Florida ("we", "us"). This policy covers the Noskov Fitness app (on the web, iPhone and Android) and this website. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Account details:</strong> your name, email address, password (stored scrambled, never in plain text), language and profile picture if you add one.</li>
+    <li><strong>Your training:</strong> the answers you give when you start (equipment, training days, goals, things to be careful with), workouts you log, results, notes and challenge progress.</li>
+    <li><strong>What you share with others:</strong> posts, photos, comments and cheers in your pod, and messages you send your coach.</li>
+    <li><strong>Optional location:</strong> your ZIP code, only if you add it to find a pod near you. We don't track where you are.</li>
+    <li><strong>Payments:</strong> handled by Stripe. We see your membership status and the last digits of your card, never the full card number.</li>
+    <li><strong>Website form:</strong> what you type into the coaching form (name, email, phone if given, your message).</li>
+    <li><strong>Technical data:</strong> basic logs our hosting providers keep to run and secure the service, such as IP address and browser type.</li>
+  </ul>
+  <p>We don't use advertising trackers, and we don't sell or rent your information to anyone.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To run the app: plan your workouts, show your progress, run your pod and challenges, and answer your questions.</li>
+    <li>To send emails you need: sign-in codes, membership and billing notices, and challenge reminders.</li>
+    <li>To reply when you contact us or ask about coaching.</li>
+    <li>To keep the service secure and fix problems.</li>
+  </ul>
+
+  <h2>Who sees it</h2>
+  <ul>
+    <li><strong>Your coaches</strong> (Olga and Vadim Noskov) see your account, training and messages so they can coach you.</li>
+    <li><strong>Your pod</strong> sees your first name, picture, what you post there and your challenge count.</li>
+    <li><strong>Service providers</strong> that process data for us, under their own privacy and security terms: Replit (app hosting and database), Cloudflare (website, photo and video storage), Stripe (payments), Google Workspace (email), and Anthropic (when a coach uses AI to help draft an answer to your question; a coach reviews every answer before you see it).</li>
+    <li><strong>The law:</strong> if we are legally required to share information.</li>
+  </ul>
+
+  <h2>How long we keep it, and deleting it</h2>
+  <p>We keep your information while you have an account. You can delete your account at any time in the app (Profile, Delete my account). That removes your account, training history, posts and photos, and cancels your membership. Some billing records are kept as tax law requires. You can also email us to ask for a copy of your data or to delete it.</p>
+
+  <h2>Children</h2>
+  <p>The app is for adults. We don't knowingly collect information from children under 13. Younger family members train only through a parent's account or with a parent's permission.</p>
+
+  <h2>Security</h2>
+  <p>Connections are encrypted, passwords are stored scrambled, and only our coaches can see member data. No system is perfectly secure, so tell us right away if you think your account has been misused.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we'll update the date above and tell members in the app or by email when the change matters.</p>
+</Legal>

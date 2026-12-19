@@ -4,7 +4,7 @@ description: "A no-nonsense beginner's guide for women who've never touched a du
 pubDate: 2026-03-01
 category: Workouts
 image: ""
-draft: false
+draft: true
 ---
 
 Forty-five years old. Never lifted a weight in your life — or maybe you did, once, and stopped. Either way, you're here now, and that's what matters.
