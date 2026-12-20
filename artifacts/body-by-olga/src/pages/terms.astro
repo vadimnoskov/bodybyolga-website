@@ -3,37 +3,55 @@ import Legal from '../components/Legal.astro';
 import { CONTACT_EMAIL } from '../site';
 ---
 <Legal title="Terms of use" description="The terms for using the Noskov Fitness app and website, including membership, billing and health." canonical="/terms" updated="December 19, 2026">
-  <p class="legal-note">Draft for review. Not yet checked by a lawyer.</p>
-
-  <p>These terms are between you and Hot Savages LLC, doing business as Noskov Fitness, in Boca Raton, Florida ("we", "us"). By using the Noskov Fitness app or website, you agree to them. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <p>These terms are between you and Hot Savages LLC, doing business as Noskov Fitness, in Boca Raton, Florida ("we", "us"). By creating an account or using the Noskov Fitness app or website, you agree to them and to our <a href="/privacy">privacy policy</a>. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
   <h2>Your health comes first</h2>
-  <p>Exercise carries risk. Check with your doctor before starting, especially if you are pregnant, injured, or have a medical condition. Stop and get help if something hurts or feels wrong. Our workouts, demos and coaching are general fitness guidance, not medical advice, diagnosis or treatment. You train at your own risk, and you are responsible for choosing weights and options that are safe for you.</p>
+  <p>Exercise carries risk of injury. Check with your doctor before starting, especially if you are pregnant, injured, or have a medical condition. Stop and get help if something hurts or feels wrong. Our workouts, demos, answers and coaching are general fitness guidance, not medical advice, diagnosis or treatment, and they don't replace your doctor. You train at your own risk, and you are responsible for choosing weights, movements and options that are safe for you and for the space you train in.</p>
+  <p>Results vary from person to person. Stories from our members and clients show what they achieved, not a promise of what you will.</p>
 
   <h2>Your account</h2>
-  <p>You must be 18 or older to have an account (younger family members only with a parent). Keep your sign-in details private, and tell us if someone else uses your account.</p>
+  <p>You must be 18 or older to have an account (younger family members only with a parent). Give us accurate details, keep your sign-in private, and tell us if someone else uses your account. You are responsible for what happens under your account.</p>
 
   <h2>Membership and billing</h2>
   <ul>
-    <li>Memberships are monthly subscriptions, billed through Stripe to the card you give us.</li>
-    <li>Free periods (such as the January challenge, free until January 31) end on the date shown when you join. After that, your membership renews automatically each month at the price shown when you joined until you cancel.</li>
+    <li>Memberships are monthly subscriptions, billed through Stripe to the card you give us. Prices are in US dollars.</li>
+    <li>Free periods (such as the January challenge, free until January 31) end on the date shown when you join. We ask for a card up front, and we'll email you before your first charge. Unless you cancel before the free period ends, your membership starts then.</li>
+    <li>Your membership renews automatically each month at the price shown when you joined, until you cancel.</li>
     <li>Founding members keep their founding price for as long as their membership stays active. If you cancel and come back later, the price at that time applies.</li>
-    <li>You can cancel anytime in the app. You keep access until the end of the period you've paid for. We don't give refunds for partial months, except where the law requires it.</li>
-    <li>If we change prices for existing members, we'll tell you at least 30 days before it applies.</li>
+    <li>You can cancel anytime in the app. Cancelling stops future charges, and you keep access until the end of the period you've paid for. We don't give refunds for partial months, except where the law requires it.</li>
+    <li>If we change prices for existing members, we'll tell you at least 30 days before it applies, and you can cancel before then.</li>
+    <li>If a payment fails, we may pause your membership until it's updated.</li>
   </ul>
 
+  <h2>1:1 coaching</h2>
+  <p>Personal coaching with Olga is a separate service. Its price, length and terms are agreed with you directly before you start, and those terms apply to it alongside these.</p>
+
   <h2>Pods and messages</h2>
-  <p>Be kind. Don't post anything hateful, harassing, sexual, illegal, or someone else's private information or photos without permission. We may remove posts and suspend accounts that break this. You keep ownership of what you post, and you let us show it to your pod and coaches so the app can work.</p>
+  <p>Be kind. Don't post anything hateful, harassing, sexual, illegal, misleading, or someone else's private information or photos without permission. We may remove posts and suspend accounts that break this. You keep ownership of what you post, and you let us store and show it to your pod and coaches so the app can work. When you delete a post or your account, that permission ends.</p>
+  <p>Answers to your questions come from your coach. Sometimes a coach uses AI to help draft an answer, but a coach reviews every answer before you see it.</p>
 
   <h2>Our content</h2>
-  <p>The workouts, programs, videos, text and design are ours or licensed to us. You may use them for your own training, not copy, resell or share them outside the app.</p>
+  <p>The workouts, programs, videos, text, names and design are ours or licensed to us. You may use them for your own training. Don't copy, resell, record or share them outside the app, or try to take the app apart or misuse it.</p>
+
+  <h2>Ending your account</h2>
+  <p>You can delete your account at any time in the app. We may suspend or close an account that breaks these terms, misuses the app or doesn't pay. If we close your account without a good reason related to you, we'll refund any unused paid time.</p>
 
   <h2>Changes and availability</h2>
-  <p>We are a small team improving the app all the time. Features may change, and the app may sometimes be unavailable. If we change these terms in a way that matters, we'll tell members before it applies.</p>
+  <p>We are a small team improving the app all the time. Features may change, new ones may start as test versions, and the app may sometimes be unavailable. We provide the app and website "as is", without promises that they will always work without errors. If we change these terms in a way that matters, we'll tell members before it applies; using the app after that means you accept the new terms.</p>
 
   <h2>Limits on our liability</h2>
-  <p>As far as the law allows, we are not liable for indirect or consequential losses, and our total liability for any claim is limited to what you paid us in the 3 months before it.</p>
+  <p>As far as the law allows, we are not liable for indirect, incidental or consequential losses, and our total liability for any claim is limited to the greater of $50 or what you paid us in the 12 months before it. Nothing in these terms limits liability that the law doesn't allow us to limit.</p>
+  <p>If someone makes a claim against us because of what you posted or because you broke these terms, you agree to cover our reasonable costs of dealing with it.</p>
 
-  <h2>Law</h2>
-  <p>These terms are governed by the laws of the State of Florida, United States.</p>
+  <h2>App stores</h2>
+  <p>If you get the app from the Apple App Store or Google Play, these terms are between you and us, not Apple or Google. We, not they, are responsible for the app and its support. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you. You also agree to the app store's own terms of use.</p>
+
+  <h2>Disagreements</h2>
+  <p>If something goes wrong, email us first and we'll try to fix it within 30 days. These terms are governed by the laws of the State of Florida, United States. Any dispute that isn't settled goes to the state or federal courts in Palm Beach County, Florida, except that either of us can use small claims court.</p>
+
+  <h2>The rest</h2>
+  <p>If part of these terms can't be enforced, the rest still applies. Not enforcing a part right away doesn't mean we give it up. These terms, the privacy policy and any 1:1 coaching agreement are the whole agreement between us about the app and website.</p>
+
+  <h2>Contact</h2>
+  <p>Hot Savages LLC, doing business as Noskov Fitness, Boca Raton, Florida, United States. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 </Legal>
