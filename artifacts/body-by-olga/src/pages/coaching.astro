@@ -72,8 +72,8 @@ const stories = [
         <div class="form-box">
           <form id="coaching-form" action="/api/coaching" method="post">
             <div><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120" /></div>
+            <div><label for="c-phone">Mobile phone <span>(Olga will text you to set up a call)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required minlength="7" maxlength="40" pattern="[0-9+()\-. ]{7,40}" title="Please enter a phone number we can text." /></div>
             <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
-            <div><label for="c-phone">Phone <span>(optional, if you prefer a call or text)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
             <div><label for="c-goal">What would you like help with?</label><textarea id="c-goal" name="message" rows="4" maxlength="4000"></textarea></div>
             <div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
             <button type="submit" class="btn btn-orange">Send to Olga</button>
