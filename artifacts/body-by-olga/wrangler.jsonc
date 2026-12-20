@@ -14,9 +14,10 @@
   },
   "vars": {
     // Who gets the coaching form emails (comma-separated).
-    "COACHING_TO": "info@noskovfitness.com"
+    "COACHING_TO": "info@noskovfitness.com",
+    // The Google Workspace address that sends the coaching emails (not secret).
+    "SMTP_USER": "info@noskovfitness.com"
   }
-  // Secrets (set in Cloudflare: Worker > Settings > Variables and Secrets, type "Secret"):
-  //   SMTP_USER  the Google Workspace address that sends, e.g. info@noskovfitness.com
-  //   SMTP_PASS  its Google app password (the same kind the app uses)
+  // Secret (set in Cloudflare: Worker > Settings > Variables and Secrets, type "Secret"):
+  //   SMTP_PASS  the Google app password for SMTP_USER (the same kind the app uses), pasted without spaces
 }
