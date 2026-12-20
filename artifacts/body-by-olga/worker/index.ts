@@ -31,7 +31,8 @@ async function coaching(req: Request, env: Env): Promise<Response> {
   const email = clean(form.get('email'), 200);
   const phone = clean(form.get('phone'), 40);
   const message = clean(form.get('message'), 4000);
-  if (!name || !emailOk(email)) return reply(false, 400);
+  // Phone is required: Olga texts people to set up the call.
+  if (!name || !emailOk(email) || phone.replace(/\D/g, '').length < 7) return reply(false, 400);
 
   if (!env.SMTP_USER || !env.SMTP_PASS) {
     console.error('coaching form: SMTP_USER / SMTP_PASS not set');
