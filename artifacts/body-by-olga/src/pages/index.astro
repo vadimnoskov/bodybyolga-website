@@ -14,19 +14,21 @@ const board = [
 ];
 const days = [['Sun', 10], ['Mon', 11], ['Tue', 12], ['Wed', 13], ['Thu', 14], ['Fri', 15], ['Sat', 16]];
 
-const faqs = [
-  ['Where do I do the workouts?', 'Anywhere. At home with light dumbbells, or at the gym if you have more equipment. The app sets your workouts to your level and what you have.'],
-  ['What equipment do I need?', 'A couple of pairs of light dumbbells (5 to 15 lb) and a bit of floor space is enough. Every move has an easier option.'],
+const faqs: [string, string][] = [
+  ['What if I miss a day?', 'Choose another day that week. Up to three separate days count each Sunday through Saturday. If you miss a weekly goal, you can still train with us. The gift requires three days in each of the four weeks.'],
+  ['What equipment do I need?', 'A couple of pairs of dumbbells and a bit of floor space is enough. Every move has an easier option.'],
   ['I’m a beginner. Can I do this?', 'Yes. Every workout has an easier option and a short demo from Olga. Do what you can, log it, and ask your coach anytime.'],
   ['Is the app in the App Store?', 'Not yet. It’s in free beta, so you open it in your phone’s browser. When the iPhone and Android apps arrive, you keep the same account.'],
   ['Why do you ask for a card if it’s free?', 'So your membership carries on smoothly after the challenge. Nothing is charged before Feb 1, we remind you first, and you can cancel anytime in the app.'],
   ['Can I bring a friend?', 'Please do. Send your invite from the app. You both get a month free, and you’ll see each other on the board.'],
+  ['What happens in February?', 'Keep training with new workouts, your workout history and access to coach questions. Your membership continues at $19 a month while you stay subscribed. Cancel before February 1 to avoid the first charge.'],
+  ['Can I get more individual help?', 'We also offer separate one-on-one coaching. <a class="action" href="/coaching">Click here for more info.</a>'],
   ['Does the app support other languages? А по-русски можно?', 'Yes. Choose English or Russian in your profile. Spanish is coming next.'],
 ];
 ---
 <Base
   title="Noskov Fitness: the January challenge with Olga"
-  description="12 workouts in 4 weeks, at home with light dumbbells or at the gym. Personalized workouts, your coach and a small group in the new Noskov Fitness app. Free until January 31."
+  description="12 workouts in 4 weeks, at home with dumbbells or at the gym. Personalized workouts, your coach and a small group in the new Noskov Fitness app. Free until January 31."
   canonical="/"
 >
   <div class="announce">Start training today · January challenge starts Sunday, Jan 3 · Free until Jan 31 · <a href={JOIN_URL}>Join now</a></div>
@@ -36,45 +38,60 @@ const faqs = [
     <!-- HERO -->
     <section class="ctn hero" id="top">
       <div class="hero-text">
-        <p class="eyebrow">The January challenge, with Olga</p>
-        <h1><span class="nowrap">12 workouts.</span> <span class="nowrap">4 weeks.</span><br /><em>Start the year strong.</em></h1>
-        <p class="hero-sub">Three workouts a week, at home with light dumbbells or at the gym with more equipment. Log them in the new Noskov Fitness app. Finish all 12 and get a gift from Olga.</p>
+        <p class="eyebrow">January 3–30 · Strength After 40</p>
+        <h1>My workout.<br /><em>Your level.</em></h1>
+        <p class="hero-sub">Get stronger at home with a pair of dumbbells. Follow the same training program my family and I use, adapted to your fitness level. We take care of the planning.</p>
+        <strong class="hero-facts">3 days a week &nbsp;·&nbsp; 4 weeks &nbsp;·&nbsp; 12 workouts</strong>
         <div class="hero-ctas">
-          <a href={JOIN_URL} class="btn btn-orange btn-shadow" style="padding: 16px 40px; font-size: 18px">Join now</a>
+          <a class="btn btn-orange" href={JOIN_URL}>Join Olga’s challenge ↗</a>
+          <a class="action" href="#example">See a workout ↓</a>
         </div>
-        <p class="hero-free">Start today. Free until January 31.</p>
-        <p class="hero-then">Then $19 a month as a founding member, if you join now. Cancel anytime.</p>
-        <div class="hero-more"><a href="/coaching" class="btn btn-ghost">Need more support? Explore coaching</a></div>
+        <p class="fine">Free through January 31. Card required. Renews at <b>$19/month</b> on February 1 unless you cancel beforehand.</p>
       </div>
       <div class="hero-media">
         <img src="/images/olga-hero.jpg" alt="Olga holding two dumbbells at shoulder height" width="900" height="1125" fetchpriority="high" />
-        <div class="progress-card" aria-hidden="true">
-          <div class="row"><span class="t">January challenge</span><strong>7 of 12</strong></div>
-          <div class="bar"><div style="width: 58%"></div></div>
-          <div style="font-size: 13px; color: #555">Finish all 12 and get a gift from Olga.</div>
-        </div>
+        <p class="credentials"><strong>20 years of experience · 7,500+ people coached</strong></p>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section id="how" class="band">
-      <div class="ctn section">
-        <p class="eyebrow">How it works</p>
-        <h2 class="h2">Your workouts, your coach, <em class="teal">your small group.</em></h2>
-        <div class="steps">
-          <div class="step"><div class="n">1</div><h3>Join and get the app</h3><p>Sign up in two minutes and open the app on your phone. Challenge workouts count from Sunday, Jan 3.</p></div>
-          <div class="step"><div class="n">2</div><h3>Train 3 times a week</h3><p>Workouts set to your level and your equipment, with Olga's short demo for every move.</p></div>
-          <div class="step"><div class="n">3</div><h3>Log it, cheer each other on</h3><p>Tap done and watch your count grow. Your small group keeps you going, and notices when you're missing.</p></div>
-          <div class="step"><div class="n">4</div><h3>Ask your coach</h3><p>Sore knee? Only 10 minutes today? Ask in the app and your coach answers.</p></div>
-          <div class="step dark"><div class="n">12</div><h3>Celebrate on Jan 31</h3><p>Finish all 12 workouts and get a gift from Olga.</p></div>
+    <!-- EXAMPLE WORKOUT -->
+    <section id="example" class="dark">
+      <div class="ctn split">
+        <div>
+          <div class="tag">Try the example</div>
+          <h2>Same workout.<br /><em>Your version.</em></h2>
+          <p>Today’s goal is to move steadily through squats, rows and step-ups. If you’re coming back after a break, I’d start with fewer rounds.</p>
+          <p>Switch between the two examples to see what changes.</p>
+        </div>
+        <div class="sample">
+          <div class="options">
+            <button type="button" aria-pressed="true" id="easy">Starting back</button>
+            <button type="button" aria-pressed="false" id="regular">Training regularly</button>
+          </div>
+          <div aria-live="polite">
+            <h3 id="rounds">3 steady rounds</h3>
+            <div class="exercise"><span id="squat">Bodyweight squats</span><b id="sq">8 reps</b></div>
+            <div class="exercise"><span>Dumbbell rows</span><b id="rw">6 per arm</b></div>
+            <div class="exercise"><span>Step-ups</span><b id="st">4 per leg</b></div>
+            <p id="note">Use a low, stable step. Take your time and rest between rounds as needed.</p>
+          </div>
+        </div>
+        <div class="purpose">
+          <h3>There’s a reason for every workout.</h3>
+          <p>Some days we lift heavier. Some days we move faster. Some days we work longer.</p>
+          <p>We plan your training so you develop strength, endurance, mobility and the ability to handle whatever life throws at you.</p>
+          <p>And as you get fitter, your training evolves with you.</p>
         </div>
       </div>
     </section>
 
     <!-- APP -->
     <section id="app" class="ctn section">
-      <p class="eyebrow">Inside the app</p>
-      <h2 class="h2" style="max-width: 760px; margin-bottom: 12px">Your personalized workout is ready. <em>Just open and go.</em></h2>
+      <p class="eyebrow">Inside Noskov Fitness</p>
+      <h2 class="h2">What do I do <em>today?</em></h2>
+      <p class="appintro">Open your workout on your phone. Watch a short demo. Start the timer. Log what you did. Your small group can cheer you on.</p>
+      <p class="appintro">Need a different exercise? Ask in the Coach tab. Olga or Vadim will reply.</p>
+      <a class="action" href="#how">How the challenge works ↓</a>
       <p class="muted">Tap a phone to flip it.</p>
       <div class="phones">
 
@@ -218,6 +235,17 @@ const faqs = [
       <p style="margin-top: 44px; text-align: center; font-size: 16px" class="muted"><strong style="color: #1A1A1A">English and Russian today.</strong> Spanish is coming next.</p>
     </section>
 
+    <!-- THE CHALLENGE -->
+    <section class="dark price" id="how">
+      <div class="ctn">
+        <div class="tag">January 3–30, 2027</div>
+        <h2>Let’s train together.</h2>
+        <p>Log a workout on three different days each week for four weeks. Finish all 12 and get a gift from Olga.</p>
+        <a class="btn btn-orange" href={JOIN_URL}>Join the January challenge ↗</a>
+        <p class="fine">Start today for $0 with a card. Free through January 31. Automatically renews February 1 at $19/month. We’ll email you before the first charge. Cancel anytime in the app.</p>
+      </div>
+    </section>
+
     <!-- MEET OLGA -->
     <section id="olga" class="band">
       <div class="ctn section">
@@ -226,7 +254,7 @@ const faqs = [
           <div class="coach-text">
             <p class="eyebrow">Meet your coach</p>
             <h2 class="h2" style="margin-bottom: 20px">Hi, I'm Olga.</h2>
-            <p>I've coached more than 7,500 women over almost 20 years, in our two gyms in New York and New Jersey and remotely around the world. I trained through both my pregnancies, and I still train every day with my family.</p>
+            <p>Over the past 20 years, my husband Vadim and I have coached more than 7,500 people in our two gyms in New York and New Jersey and online around the world. I trained through both my pregnancies, and I still train every day with my family.</p>
             <p>So many of you asked me what to do on the days we're not training together. This app is my answer, and January is the best time to start.</p>
           </div>
         </div>
@@ -242,40 +270,13 @@ const faqs = [
       </div>
     </section>
 
-    <!-- JOIN -->
-    <section id="join" class="ctn section">
-      <div class="join">
-        <div class="join-text">
-          <p class="eyebrow">Founding members</p>
-          <h2>Join now and lock in the founder price.</h2>
-          <p class="join-free">The full January challenge is <strong>FREE</strong>.</p>
-          <ul class="ticks">
-            <li>✓ Workouts set to your ability and current fitness</li>
-            <li>✓ Olga's demos, the workout clock and the group board</li>
-            <li>✓ Your coach for questions and modifications</li>
-            <li>✓ A small group that keeps you accountable</li>
-            <li>✓ Founder price kept for as long as you stay</li>
-            <li>✓ Bring a friend and you both get a month free</li>
-          </ul>
-        </div>
-        <div class="price-box">
-          <div class="price-row"><span>Today</span><strong>$0</strong></div>
-          <div class="price-row"><span>Through Jan 31</span><strong>Free</strong></div>
-          <div class="price-row"><span>From Feb 1, founders</span><strong>$19 / month</strong></div>
-          <p class="price-note">Regular price to be announced in February. Join now and $19 stays your price.</p>
-          <p class="price-note" style="margin-top: 4px">We'll email you before your first charge. Cancel anytime in the app.</p>
-          <a href={JOIN_URL} class="btn btn-orange">Join now</a>
-        </div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section id="faq" class="band" style="border-bottom: none">
       <div class="ctn section">
         <div class="faq">
           <h2 class="h2" style="margin-bottom: 28px">Questions</h2>
           {faqs.map(([q, a], i) => (
-            <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>
+            <details open={i === 0}><summary>{q}</summary><p set:html={a} /></details>
           ))}
         </div>
       </div>
@@ -286,6 +287,26 @@ const faqs = [
 </Base>
 
 <script>
+  // "Try the example": switch between the two versions of the sample workout.
+  const versions: [string, string, string][] = [
+    ['rounds', '3 steady rounds', '5 steady rounds'],
+    ['squat', 'Bodyweight squats', 'Goblet squats'],
+    ['sq', '8 reps', '10 reps'],
+    ['rw', '6 per arm', '8 per arm'],
+    ['st', '4 per leg', '6 per leg'],
+    ['note', 'Use a low, stable step. Take your time and rest between rounds as needed.', 'Hold a dumbbell for the squats. Choose a weight you can move steadily through all five rounds.'],
+  ];
+  const showVersion = (regular: boolean) => {
+    document.getElementById('easy')?.setAttribute('aria-pressed', String(!regular));
+    document.getElementById('regular')?.setAttribute('aria-pressed', String(regular));
+    for (const [id, a, b] of versions) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = regular ? b : a;
+    }
+  };
+  document.getElementById('easy')?.addEventListener('click', () => showVersion(false));
+  document.getElementById('regular')?.addEventListener('click', () => showVersion(true));
+
   document.querySelectorAll<HTMLButtonElement>('.flip').forEach((btn) => {
     btn.addEventListener('click', () => {
       const flipped = btn.getAttribute('aria-pressed') !== 'true';
