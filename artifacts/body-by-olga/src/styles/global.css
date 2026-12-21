@@ -209,3 +209,69 @@ p { margin: 0; }
 .post-cta h3 { font-family: var(--serif); font-size: 26px; margin: 0 0 8px; }
 .post-cta p { color: rgba(255,255,255,0.85); }
 .legal-note { background: #FFF4D6; border-radius: 12px; padding: 14px 18px; font-size: 15px; margin-bottom: 28px; }
+
+/* ===== Homepage v2 (Dec 21 mockup): hero, "Try the example", challenge band ===== */
+.hero h1 { font-size: clamp(38px, 6vw, 80px); line-height: 1.12; letter-spacing: -.04em; }
+.hero-sub { margin-bottom: 18px; }
+.hero-ctas { margin: 25px 0 13px; gap: 20px; align-items: center; }
+.hero-media { max-width: 464px; }
+.hero-media img { aspect-ratio: 4 / 5; max-height: none; object-fit: contain; }
+.hero-media .credentials { font-size: clamp(14px, 1.18vw, 16px); line-height: 1.45; text-align: center; text-wrap: balance; margin: 13px 0 0; color: var(--teal-dark); }
+.action { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.fine { font-size: 14px; max-width: 54ch; color: var(--muted); margin: 0; }
+.price .btn, .hero .btn { color: #211b17; padding: 16px 24px; font-size: 16px; }
+
+.dark { --teal: #28575a; background: var(--teal); color: #fff; }
+.dark p, .dark .tag { color: #f3f0e9; }
+.dark em { color: #ffc39f; }
+.dark h2, .sample h3 { font: normal clamp(39px, 4.1vw, 58px)/1.03 Georgia, serif; letter-spacing: -.05em; margin: 20px 0; }
+.dark p { max-width: 49ch; margin: 16px 0; font-size: 17px; line-height: 1.5; }
+.dark .tag { display: flex; align-items: center; gap: 11px; text-transform: uppercase; font-weight: 700; font-size: 12px; letter-spacing: 1.9px; }
+.tag::before { content: ''; width: 27px; height: 3px; background: #ff6a2b; }
+
+/* Side padding comes from .ctn; only set top and bottom here. */
+.split { display: grid; grid-template-columns: 1fr 1.06fr; align-items: center; gap: 8%; padding-top: 78px; padding-bottom: 78px; }
+#example .split { column-gap: 7%; row-gap: 24px; align-items: start; }
+#example .split > div:first-child p:last-child, .purpose p:last-child { margin-bottom: 0; }
+.sample { background: #fffdf9; color: #202622; border-radius: 23px; padding: 28px; }
+.sample h3 { font-size: 34px; margin: 20px 0 14px; }
+.dark .sample p { color: #404a48; font-size: 15px; }
+.options { display: flex; background: #eeeae3; border-radius: 13px; padding: 4px; }
+.options button { flex: 1; padding: 11px 4px; font: inherit; font-weight: 700; font-size: 15px; color: inherit; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.options button[aria-pressed="true"] { background: #28575a; color: #fff; }
+.exercise { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #e6e1db; font-size: 16px; }
+.exercise b { color: var(--teal); text-align: right; }
+.purpose { border-top: 1px solid #ffffff42; padding-top: 21px; }
+.purpose h3 { font: normal clamp(24px, 2.15vw, 31px)/1.16 Georgia, serif; letter-spacing: -.03em; color: #ffc39f; margin: 0; }
+.dark .purpose p { margin: 10px 0 0; font-size: 16px; line-height: 1.46; }
+@media (min-width: 851px) {
+  #example .sample { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  #example .purpose { grid-column: 1; grid-row: 2; }
+}
+
+.price { text-align: center; }
+.price > .ctn { padding-top: 68px; padding-bottom: 68px; }
+.price .tag { justify-content: center; }
+.price p { margin: 16px auto; }
+.price .fine { font-size: 14px; max-width: 58ch; color: #f3f0e9; }
+.price .btn { margin: 12px auto; }
+
+.appintro { max-width: 660px; font-size: 19px; line-height: 1.55; color: #454845; margin: 14px 0; }
+#app .muted { margin: 32px 0 0; text-align: center; font-size: 15px; }
+#app .phones { margin-top: 14px; }
+
+@media (max-width: 850px) {
+  .split { grid-template-columns: 1fr; gap: 24px; padding-top: 42px; padding-bottom: 42px; }
+  .sample { padding: 18px; }
+  .price > .ctn { padding-top: 44px; padding-bottom: 44px; }
+  .hero { gap: 28px; padding-top: 34px; padding-bottom: 42px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 64px); }
+  .hero-ctas { gap: 14px; }
+  .hero .btn { padding: 15px 18px; }
+  .hero-ctas .action { font-size: 14px; }
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .hero-sub, .appintro { font-size: 17px; }
+  .exercise { font-size: 15px; }
+  .sample h3 { font-size: 30px; }
+  .options button { font-size: 14px; }
+}
