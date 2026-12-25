@@ -2,7 +2,7 @@
 import Legal from '../components/Legal.astro';
 import { CONTACT_EMAIL } from '../site';
 ---
-<Legal title="Privacy policy" description="What Noskov Fitness collects, why, who we share it with, your choices and how to delete it." canonical="/privacy" updated="December 21, 2026">
+<Legal title="Privacy policy" description="What Noskov Fitness collects, why, who we share it with, your choices and how to delete it." canonical="/privacy" updated="December 25, 2026">
   <p>Noskov Fitness is run by Hot Savages LLC, doing business as Noskov Fitness, in Boca Raton, Florida ("we", "us"). This policy covers the Noskov Fitness app (on the web, iPhone and Android) and this website. Questions or requests: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
   <h2>The short version</h2>
@@ -16,6 +16,7 @@ import { CONTACT_EMAIL } from '../site';
   <ul>
     <li><strong>Account details:</strong> your name, email address, mobile phone, password (stored scrambled, never in plain text), language and profile picture if you add one.</li>
     <li><strong>Your training:</strong> the answers you give when you start (equipment, training days, goals, things to be careful with), workouts you log, results, notes and challenge progress. Some of this, such as injuries or things to be careful with, can relate to your health. We treat it with extra care, use it only to plan and adjust your training, and never use it for advertising.</li>
+    <li><strong>Your food journal, only if you start it:</strong> what you write and the photos you add about your meals, your weight, height and goal, foods you never eat, how your day felt, and your answers to a few health questions. This is health information. We use it only to run the food journal and support you, and never for advertising.</li>
     <li><strong>What you share with others:</strong> posts, photos, comments and cheers in your pod, and messages you send your coach.</li>
     <li><strong>Optional location:</strong> your ZIP code, only if you add it to find a pod near you. We don't track where you are.</li>
     <li><strong>Payments:</strong> handled by Stripe. We see your membership status and the last digits of your card, never the full card number.</li>
@@ -39,9 +40,9 @@ import { CONTACT_EMAIL } from '../site';
 
   <h2>Who sees it</h2>
   <ul>
-    <li><strong>Your coaches</strong> (Olga and Vadim Noskov) see your account, training and messages so they can coach you.</li>
+    <li><strong>Your coaches</strong> (Olga and Vadim Noskov) see your account, training and messages so they can coach you. If you use the food journal, a private client's journal is read by their own coach, and a member's journal by Olga and Vadim. Your pod never sees it.</li>
     <li><strong>Your pod</strong> sees your first name, picture, what you post there and your challenge count.</li>
-    <li><strong>Service providers</strong> that process data for us, under contracts and their own privacy and security terms: Replit (app hosting and database), Cloudflare (website, photo and video storage), Stripe (payments), Google Workspace (email), and Anthropic (when a coach uses AI to help draft an answer to your question; a coach reviews every answer before you see it).</li>
+    <li><strong>Service providers</strong> that process data for us, under contracts and their own privacy and security terms: Replit (app hosting and database), Cloudflare (website, photo and video storage), Stripe (payments), Google Workspace (email), and Anthropic, which provides the AI called Claude (when a coach uses AI to help draft an answer to your question, which a coach reviews before you see it; and in the food journal, where Claude reads your entries, photos, weight and goal and answers you directly).</li>
     <li><strong>The law:</strong> if we are legally required to share information, or need to protect someone's safety.</li>
     <li><strong>A new owner:</strong> if Noskov Fitness is ever sold or merged, your information would move with it under this policy, and we'd tell you first.</li>
   </ul>
