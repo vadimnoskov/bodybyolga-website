@@ -4,20 +4,14 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { JOIN_URL } from '../site';
 
-const board = [
-  { n: 'Elena', c: 8, bg: '#F4C7B3', fg: '#1A1A1A' },
-  { n: 'Masha (you)', c: 7, bg: '#2F5D62', fg: '#FFFFFF', me: true },
-  { n: 'Irina', c: 7, bg: '#D9E6E3', fg: '#1A1A1A' },
-  { n: 'Natalia', c: 6, bg: '#EFE3D8', fg: '#1A1A1A' },
-  { n: 'Svetlana', c: 5, bg: '#E8DDF0', fg: '#1A1A1A' },
-  { n: 'Julia', c: 4, bg: '#F2E6C9', fg: '#1A1A1A' },
-];
 const days = [['Sun', 10], ['Mon', 11], ['Tue', 12], ['Wed', 13], ['Thu', 14], ['Fri', 15], ['Sat', 16]];
 
 const faqs: [string, string][] = [
   ['What if I miss a day?', 'Choose another day that week. Up to three separate days count each Sunday through Saturday. If you miss a weekly goal, you can still train with us. The gift requires three days in each of the four weeks.'],
   ['What equipment do I need?', 'A couple of pairs of dumbbells and a bit of floor space is enough. Every move has an easier option.'],
   ['I’m a beginner. Can I do this?', 'Yes. Every workout has an easier option and a short demo from Olga. Do what you can, log it, and ask your coach anytime.'],
+  ['Do I have to log my food?', 'No. The workouts are complete without it. Use the Food Assistant all the time, now and then, or not at all.'],
+  ['Who sees what I eat?', 'Olga and Vadim can read it. Your Pod never sees it. Claude, an AI made by Anthropic, reads your entries to write them down. You can delete everything at any time.'],
   ['Is the app in the App Store?', 'Not yet. It’s in free beta, so you open it in your phone’s browser. When the iPhone and Android apps arrive, you keep the same account.'],
   ['Why do you ask for a card if it’s free?', 'So your membership carries on smoothly after the challenge. Nothing is charged before Feb 1, we remind you first, and you can cancel anytime in the app.'],
   ['Can I bring a friend?', 'Please do. Send your invite from the app. You both get a month free, and you’ll see each other on the board.'],
@@ -38,15 +32,15 @@ const faqs: [string, string][] = [
     <!-- HERO -->
     <section class="ctn hero" id="top">
       <div class="hero-text">
-        <p class="eyebrow">January 3–30 · Strength After 40</p>
-        <h1>My workout.<br /><em>Your level.</em></h1>
-        <p class="hero-sub">Get stronger at home with a pair of dumbbells. Follow the same training program my family and I use, adapted to your fitness level. We take care of the planning.</p>
+        <p class="eyebrow">Strength After 40</p>
+        <h1>Look strong.<br /><em>Be strong.</em></h1>
+        <p class="hero-sub">Get strong at home with a pair of dumbbells, and like what you see in the mirror. It’s the same training my family and I do, adapted to your level. We take care of the planning.</p>
         <strong class="hero-facts">3 days a week &nbsp;·&nbsp; 4 weeks &nbsp;·&nbsp; 12 workouts</strong>
         <div class="hero-ctas">
           <a class="btn btn-orange" href={JOIN_URL}>Join Olga’s challenge ↗</a>
           <a class="action" href="#example">See a workout ↓</a>
         </div>
-        <p class="fine">Free through January 31. Card required. Renews at <b>$19/month</b> on February 1 unless you cancel beforehand.</p>
+        <p class="fine">Free through January 31. Card required. Starts at <b>$19/month</b> on February 1 unless you cancel beforehand.</p>
       </div>
       <div class="hero-media">
         <img src="/images/olga-hero.jpg" alt="Olga holding two dumbbells at shoulder height" width="900" height="1125" fetchpriority="high" />
@@ -55,32 +49,44 @@ const faqs: [string, string][] = [
     </section>
 
     <!-- EXAMPLE WORKOUT -->
-    <section id="example" class="dark">
-      <div class="ctn split">
+    <section id="example" class="deep">
+      <div class="ctn pair">
         <div>
-          <div class="tag">Try the example</div>
-          <h2>Same workout.<br /><em>Your version.</em></h2>
-          <p>Today’s goal is to move steadily through squats, rows and step-ups. If you’re coming back after a break, I’d start with fewer rounds.</p>
-          <p>Switch between the two examples to see what changes.</p>
+          <p class="eyebrow">Try the example</p>
+          <h2>Same workout. <em>Your version.</em></h2>
+          <p class="big">You get the version that fits you today. When you get stronger, the workout moves up with you. When you come back after a break, you take the easier one.</p>
+          <p>And there’s a reason for every one. Some days we lift heavier, some days we move faster, some days we work longer. We do the planning.</p>
         </div>
-        <div class="sample">
-          <div class="options">
-            <button type="button" aria-pressed="true" id="easy">Starting back</button>
-            <button type="button" aria-pressed="false" id="regular">Training regularly</button>
+        <div class="versions">
+          <div class="versions-head"><strong>Today’s workout</strong><span>Tap to switch</span></div>
+          <div class="version-tabs">
+            <button type="button" aria-pressed="true" data-version="0">Starting back</button>
+            <button type="button" aria-pressed="false" data-version="1">Training regularly</button>
+            <button type="button" aria-pressed="false" data-version="2">Level Up</button>
           </div>
           <div aria-live="polite">
-            <h3 id="rounds">3 steady rounds</h3>
-            <div class="exercise"><span id="squat">Bodyweight squats</span><b id="sq">8 reps</b></div>
-            <div class="exercise"><span>Dumbbell rows</span><b id="rw">6 per arm</b></div>
-            <div class="exercise"><span>Step-ups</span><b id="st">4 per leg</b></div>
-            <p id="note">Use a low, stable step. Take your time and rest between rounds as needed.</p>
+            <div class="version on" data-version-panel="0">
+              <h3>3 steady rounds</h3>
+              <div class="move"><span>Bodyweight squats</span><b>8</b></div>
+              <div class="move"><span>Dumbbell rows, light</span><b>6 per arm</b></div>
+              <div class="move"><span>Step-ups, low step</span><b>4 per leg</b></div>
+              <p>Take your time. Rest between rounds when you need to.</p>
+            </div>
+            <div class="version" data-version-panel="1">
+              <h3>5 steady rounds</h3>
+              <div class="move"><span>Goblet squats</span><b>10</b></div>
+              <div class="move"><span>Dumbbell rows</span><b>8 per arm</b></div>
+              <div class="move"><span>Step-ups</span><b>6 per leg</b></div>
+              <p>Pick a weight you can keep moving through all five rounds.</p>
+            </div>
+            <div class="version" data-version-panel="2">
+              <h3>5 rounds, for time</h3>
+              <div class="move"><span>Dumbbell thrusters</span><b>12</b></div>
+              <div class="move"><span>Pull-ups</span><b>8</b></div>
+              <div class="move"><span>Box jumps</span><b>12</b></div>
+              <p>Same day, same idea. This is what we do at home.</p>
+            </div>
           </div>
-        </div>
-        <div class="purpose">
-          <h3>There’s a reason for every workout.</h3>
-          <p>Some days we lift heavier. Some days we move faster. Some days we work longer.</p>
-          <p>We plan your training so you develop strength, endurance, mobility and the ability to handle whatever life throws at you.</p>
-          <p>And as you get fitter, your training evolves with you.</p>
         </div>
       </div>
     </section>
@@ -124,7 +130,7 @@ const faqs: [string, string][] = [
                     <div class="s-btn" style="margin-top: 8px">Let's go</div>
                   </div>
                 </div>
-                <div class="tabbar"><span class="on">Today</span><span>Pod</span><span>Progress</span><span>Coach</span></div>
+                <div class="tabbar"><span class="on">Today</span><span>Food</span><span>Pod</span><span>Progress</span><span>Coach</span></div>
               </div>
               <div class="side" data-side="back">
                 <div class="pad">
@@ -144,7 +150,7 @@ const faqs: [string, string][] = [
                   <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#1A1A1A"></path></svg></div></div></div>
                   <div style="padding: 7px 10px; color: #fff; font-size: 10px; font-weight: 600">Goblet squat · Olga's demo</div>
                 </div>
-                <div class="tabbar"><span class="on">Today</span><span>Pod</span><span>Progress</span><span>Coach</span></div>
+                <div class="tabbar"><span class="on">Today</span><span>Food</span><span>Pod</span><span>Progress</span><span>Coach</span></div>
               </div>
             </div></div>
           </button>
@@ -153,7 +159,7 @@ const faqs: [string, string][] = [
 
         <!-- 2: Pod chat / board -->
         <figure class="phone-fig">
-          <button type="button" class="flip" aria-pressed="false" aria-label="Flip between the pod chat and the challenge board" data-hint-front="Tap to see the board" data-hint-back="Tap to flip back">
+          <button type="button" class="flip" aria-pressed="false" aria-label="Flip between the pod chat and the Food Assistant" data-hint-front="Tap to see Food" data-hint-back="Tap to flip back">
             <div class="phone"><div class="screen">
               <div class="side on" data-side="front">
                 <div class="pad">
@@ -172,27 +178,34 @@ const faqs: [string, string][] = [
                   </div>
                   <div style="background: #fff; border: 1px solid #ECE6DD; border-radius: 20px; padding: 7px 11px; color: #999; font-size: 10px">Write to your pod…</div>
                 </div>
-                <div class="tabbar"><span>Today</span><span class="on">Pod</span><span>Progress</span><span>Coach</span></div>
+                <div class="tabbar"><span>Today</span><span>Food</span><span class="on">Pod</span><span>Progress</span><span>Coach</span></div>
               </div>
               <div class="side" data-side="back">
                 <div class="pad">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><div><div class="s-title" style="font-size: 18px">January challenge</div><div class="s-sub">Morning Crew · 6 people</div></div><span style="background: #FF6A2B; color: #fff; border-radius: 20px; padding: 5px 10px; font-weight: 700; font-size: 10px">+ Invite</span></div>
-                  <div class="s-card">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 10px"><strong>The board</strong><span style="color: #666">Together: 37 workouts</span></div>
-                    {board.map((p) => (
-                      <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px">
-                        <div style={`flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:${p.bg};color:${p.fg};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px`}>{p.n[0]}</div>
-                        <div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between"><span style={p.me ? 'font-weight:700' : ''}>{p.n}</span><strong>{p.c}/12</strong></div><div style="height: 5px; background: #F0EBE3; border-radius: 5px; margin-top: 3px"><div style={`width:${Math.round(p.c / 12 * 100)}%;height:5px;background:#FF6A2B;border-radius:5px`}></div></div></div>
-                      </div>
-                    ))}
+                  <div class="s-sub">Sunday, January 10</div>
+                  <div class="s-title" style="margin-bottom: 9px">Food</div>
+                  <div class="s-card" style="margin-bottom: 8px">
+                    <div style="font-weight: 700; margin-bottom: 6px">What did you have?</div>
+                    <div style="background: #F7F4EF; border: 1px solid #ECE6DD; border-radius: 10px; padding: 8px 9px; color: #666">Say it, type it or add a photo</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; text-align: center; font-weight: 700"><div style="background: #EFEBE4; border-radius: 10px; padding: 7px">Photo</div><div style="background: #FF6A2B; color: #211B17; border-radius: 10px; padding: 7px">Save</div></div>
                   </div>
-                  <div style="margin-top: 9px; font-size: 10px; color: #555; text-align: center">Finish all 12 and get a gift from Olga.</div>
+                  <div class="s-card" style="margin-bottom: 8px">
+                    <div style="display: flex; justify-content: space-between"><strong>Eggs and toast</strong><span class="s-sub">8:32 AM</span></div>
+                    <div style="margin-top: 3px">two boiled eggs and whole grain toast</div>
+                    <div class="s-sub" style="margin-top: 3px">Understood: boiled eggs, 2; whole grain toast, 1 slice</div>
+                  </div>
+                  <div class="s-card" style="margin-bottom: 8px">
+                    <div style="display: flex; justify-content: space-between"><strong>Salmon, rice, vegetables</strong><span class="s-sub">1:05 PM</span></div>
+                    <div style="margin-top: 3px">salmon with rice and broccoli</div>
+                    <div class="s-sub" style="margin-top: 3px">Understood: salmon, about a palm; rice, 1 cup; broccoli</div>
+                  </div>
+                  <div class="s-card" style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 18px; height: 18px; border-radius: 5px; background: #2F5D62; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"></path></svg></span><span>That's everything I ate today</span></div>
                 </div>
-                <div class="tabbar"><span>Today</span><span class="on">Pod</span><span>Progress</span><span>Coach</span></div>
+                <div class="tabbar"><span>Today</span><span class="on">Food</span><span>Pod</span><span>Progress</span><span>Coach</span></div>
               </div>
             </div></div>
           </button>
-          <figcaption><strong>Your small group</strong><span class="cap">A pod small enough that you're missed. Cheer each other on, and see everyone's count.</span><span class="hint">Tap to see the board</span></figcaption>
+          <figcaption><span class="cap-side on" data-cap="front"><strong>Your small group</strong><span class="cap">A pod small enough that you're missed. Cheer each other on.</span></span><span class="cap-side" data-cap="back"><strong>Your food, written down</strong><span class="cap">Say it, type it or take a photo. No calorie goal, no remarks.</span></span><span class="hint">Tap to see Food</span></figcaption>
         </figure>
 
         <!-- 3: Ask Coach EN / RU -->
@@ -211,7 +224,7 @@ const faqs: [string, string][] = [
                   <div class="who">Vadim · 9:30 AM</div>
                   <div style="display: flex; flex-wrap: wrap; gap: 5px"><span class="chip" style="padding: 4px 8px">Swap a movement</span><span class="chip" style="padding: 4px 8px">Which dumbbells?</span><span class="chip" style="padding: 4px 8px">Something hurts</span></div>
                 </div>
-                <div class="tabbar"><span>Today</span><span>Pod</span><span>Progress</span><span class="on">Coach</span></div>
+                <div class="tabbar"><span>Today</span><span>Food</span><span>Pod</span><span>Progress</span><span class="on">Coach</span></div>
               </div>
               <div class="side" data-side="back" lang="ru">
                 <div class="pad">
@@ -225,7 +238,7 @@ const faqs: [string, string][] = [
                   <div class="who">Вадим · 9:30</div>
                   <div style="display: flex; flex-wrap: wrap; gap: 5px"><span class="chip" style="padding: 4px 8px">Заменить упражнение</span><span class="chip" style="padding: 4px 8px">Какие гантели?</span><span class="chip" style="padding: 4px 8px">Что-то болит</span></div>
                 </div>
-                <div class="tabbar"><span>Сегодня</span><span>Команда</span><span>Прогресс</span><span class="on">Тренер</span></div>
+                <div class="tabbar"><span>Сегодня</span><span>Еда</span><span>Команда</span><span>Прогресс</span><span class="on">Тренер</span></div>
               </div>
             </div></div>
           </button>
@@ -235,35 +248,43 @@ const faqs: [string, string][] = [
       <p style="margin-top: 44px; text-align: center; font-size: 16px" class="muted"><strong style="color: #1A1A1A">English and Russian today.</strong> Spanish is coming next.</p>
     </section>
 
-    <!-- THE CHALLENGE -->
-    <section class="dark price" id="how">
-      <div class="ctn">
-        <div class="tag">January 3–30, 2027</div>
-        <h2>Let’s train together.</h2>
-        <p>Log a workout on three different days each week for four weeks. Finish all 12 and get a gift from Olga.</p>
-        <a class="btn btn-orange" href={JOIN_URL}>Join the January challenge ↗</a>
-        <p class="fine">Start today for $0 with a card. Free through January 31. Automatically renews February 1 at $19/month. We’ll email you before the first charge. Cancel anytime in the app.</p>
+    <!-- FOOD -->
+    <section id="food" class="deep food">
+      <div class="ctn pair">
+        <div>
+          <p class="eyebrow">Want help with food too?</p>
+          <h2>You eat. Your assistant takes the notes.</h2>
+          <p class="big">Most people quit a food diary because it’s work. So let someone else do the work. Say it, type it or take a photo, and it’s written down.</p>
+          <p class="big">Step on the scale a few mornings a week, and start to see what your food is doing. Sometimes just seeing it is enough.</p>
+          <p class="line">You can’t train your way out of how you eat. And you can’t eat your way to a strong body.</p>
+          <p class="small">The Food Assistant is AI, with Olga and Vadim behind it. Included in January while it’s in Beta.</p>
+        </div>
+        <div class="shots">
+          <div class="phone"><img src="/images/food-log.jpg" alt="The Food screen: write, say or photograph what you ate, or add your usual in one tap" width="780" height="1520" loading="lazy" /></div>
+          <div class="phone"><img src="/images/food-balance.png" alt="The Your balance screen: a color graph with a dotted line that settles inside the outlined goal" width="780" height="1520" loading="lazy" /></div>
+        </div>
       </div>
     </section>
 
-    <!-- MEET OLGA -->
+    <!-- NOT ALONE -->
+    <section class="ctn section pair alone">
+      <img src="/images/group.jpg" alt="Olga’s group with their arms in the air after training outdoors" width="1280" height="800" loading="lazy" />
+      <div>
+        <h2>You won’t be <em>doing this alone.</em></h2>
+        <p><strong>Coaches who answer.</strong> Stuck, sore or bored? Ask in the app. Olga or Vadim writes back.</p>
+        <p><strong>A Pod of your own.</strong> A small group that sees when you’ve trained and cheers you on.</p>
+      </div>
+    </section>
+
+    <!-- FAMILY -->
     <section id="olga" class="band">
       <div class="ctn section">
-        <div class="coach-row">
-          <div class="coach-photo"><img src="/images/olga-dumbbell.jpg" alt="Olga smiling and holding a dumbbell" width="640" height="760" loading="lazy" /></div>
-          <div class="coach-text">
-            <p class="eyebrow">Meet your coach</p>
-            <h2 class="h2" style="margin-bottom: 20px">Hi, I'm Olga.</h2>
-            <p>Over the past 20 years, my husband Vadim and I have coached more than 7,500 people in our two gyms in New York and New Jersey and online around the world. I trained through both my pregnancies, and I still train every day with my family.</p>
-            <p>So many of you asked me what to do on the days we're not training together. This app is my answer, and January is the best time to start.</p>
-          </div>
-        </div>
-        <div class="family">
+        <div class="family" style="margin-top: 0">
           <div class="family-photo"><img src="/images/family.jpg" alt="Olga, Vadim and their two kids doing handstands side by side against a wooden gym wall" width="1200" height="1200" loading="lazy" /></div>
           <div class="family-text">
             <p class="eyebrow" style="margin-bottom: 8px">This is my pod</p>
             <h3>A family affair. We train together, always have.</h3>
-            <p class="muted" style="font-size: 16px; margin-bottom: 18px">Noskov Fitness is our family's training. We've worked out with our two kids since they were born. Every workout in the app is one we do ourselves.</p>
+            <p class="muted" style="font-size: 16px; margin-bottom: 18px">We’re Olga and Vadim. In 20 years we’ve coached more than 7,500 people, in our two gyms in New York and New Jersey and online. We’ve worked out with our two kids since they were born, and every workout in the app is one we do ourselves.</p>
             <p class="muted" style="font-size: 15px"><strong style="color: #1A1A1A">Vadim Noskov</strong>, co-founder and head coach. He writes the programming. <strong style="color: #1A1A1A">Sasha and Anton</strong>, our sidekicks.</p>
           </div>
         </div>
@@ -281,31 +302,33 @@ const faqs: [string, string][] = [
         </div>
       </div>
     </section>
+
+    <!-- THE CHALLENGE -->
+    <section class="dark price" id="how">
+      <div class="ctn">
+        <div class="tag">January 3–30, 2027</div>
+        <h2>Let’s train together.</h2>
+        <p>Log a workout on three different days each week for four weeks. Finish all 12 and get a gift from Olga.</p>
+        <a class="btn btn-orange" href={JOIN_URL}>Join the January challenge ↗</a>
+        <p class="fine">Start today for $0 with a card. Free through January 31. Automatically renews February 1 at $19/month. We’ll email you before the first charge. Cancel anytime in the app.</p>
+      </div>
+    </section>
   </main>
 
   <Footer />
 </Base>
 
 <script>
-  // "Try the example": switch between the two versions of the sample workout.
-  const versions: [string, string, string][] = [
-    ['rounds', '3 steady rounds', '5 steady rounds'],
-    ['squat', 'Bodyweight squats', 'Goblet squats'],
-    ['sq', '8 reps', '10 reps'],
-    ['rw', '6 per arm', '8 per arm'],
-    ['st', '4 per leg', '6 per leg'],
-    ['note', 'Use a low, stable step. Take your time and rest between rounds as needed.', 'Hold a dumbbell for the squats. Choose a weight you can move steadily through all five rounds.'],
-  ];
-  const showVersion = (regular: boolean) => {
-    document.getElementById('easy')?.setAttribute('aria-pressed', String(!regular));
-    document.getElementById('regular')?.setAttribute('aria-pressed', String(regular));
-    for (const [id, a, b] of versions) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = regular ? b : a;
-    }
-  };
-  document.getElementById('easy')?.addEventListener('click', () => showVersion(false));
-  document.getElementById('regular')?.addEventListener('click', () => showVersion(true));
+  // "Try the example": switch between the versions of the sample workout.
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-version]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      document.querySelectorAll<HTMLElement>('[data-version-panel]').forEach((panel) => {
+        panel.classList.toggle('on', panel.dataset.versionPanel === tab.dataset.version);
+      });
+    });
+  });
 
   document.querySelectorAll<HTMLButtonElement>('.flip').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -313,6 +336,9 @@ const faqs: [string, string][] = [
       btn.setAttribute('aria-pressed', String(flipped));
       btn.querySelectorAll<HTMLElement>('.side').forEach((s) => {
         s.classList.toggle('on', (s.dataset.side === 'back') === flipped);
+      });
+      btn.parentElement?.querySelectorAll<HTMLElement>('.cap-side').forEach((c) => {
+        c.classList.toggle('on', (c.dataset.cap === 'back') === flipped);
       });
       const hint = btn.parentElement?.querySelector<HTMLElement>('.hint');
       if (hint) hint.textContent = (flipped ? btn.dataset.hintBack : btn.dataset.hintFront) ?? '';
